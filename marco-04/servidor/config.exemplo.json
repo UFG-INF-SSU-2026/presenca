@@ -1,0 +1,79 @@
+{
+  "_comentario": "Entrega final. Broker, portas e senhas em ../segredos.json (fora do git). transporte 'websockets' = porta 8084 (passa na rede da faculdade); 'tls' = 8883. Tempos em valores REAIS divididos por 'escala'. A aula é a NOITE inteira: 18:50 às 22:00 (190 min) com intervalo de 10 min às 20:20; com escala 50 ela dura 228 s (3 min 48 s) e o intervalo vai de 108 s a 120 s. Durante o intervalo ninguém acumula nem gasta tolerância; depois dele, quem está fora tem margem_volta_s antes de gastar a tolerância. Andar até a porta e voltar não encolhe com a escala: por isso o relógio de quem está FORA usa escala_ausencia 12 — tolerância de 15 min = 75 s, avisos aos 50 s e 65 s fora, margem de volta de 25 s.",
+  "transporte": "websockets",
+  "client_id": "presenca-servidor-m4",
+  "entity_id": "sala-pc",
+  "topico_heartbeat": "ufg/ssu/presenca/alany/m4/sala-pc/heartbeat",
+  "topico_estado": "ufg/ssu/presenca/alany/m4/sala-pc/estado",
+  "topico_aviso": "ufg/ssu/presenca/alany/m4/sala-pc/aviso",
+  "topico_sensor": "ufg/ssu/presenca/alany/m4/sala-pc/sensor",
+  "topico_comando": "ufg/ssu/presenca/alany/m4/sala-pc/comando",
+  "topico_comando_ack": "ufg/ssu/presenca/alany/m4/sala-pc/comando-ack",
+  "topico_cadastro": "ufg/ssu/presenca/alany/m4/cadastro",
+  "topico_relatorio": "ufg/ssu/presenca/alany/m4/relatorio",
+  "topico_conta": "ufg/ssu/presenca/alany/m4/conta",
+  "topico_lgpd": "ufg/ssu/presenca/alany/m4/lgpd",
+  "intervalo_heartbeat_s": 1,
+  "parametros": {
+    "escala": 50,
+    "escala_ausencia": 12,
+    "persistencia_s": 30,
+    "orcamento_ausencia_s": 900,
+    "aviso_1_s": 600,
+    "aviso_2_s": 780,
+    "requalificacao_s": 1800,
+    "duracao_aula_s": 11400,
+    "presenca_minima": 0.75,
+    "intervalo_inicio_s": 5400,
+    "intervalo_s": 600,
+    "margem_volta_s": 300
+  },
+  "sala": {
+    "_comentario": "Duas âncoras: o notebook (anc-pc-1) em [0, 0] e a ESP32 (anc-pc-2, esp32-ancora/) em [3, 0] (m). Com menos de 3 âncoras não há trilateração: vale a região decidida no celular (dentro se perto de QUALQUER âncora).",
+    "poligono": [
+      [
+        -1,
+        -1
+      ],
+      [
+        4,
+        -1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "ancoras": {
+      "anc-pc-1": [
+        0,
+        0
+      ],
+      "anc-pc-2": [
+        3,
+        0
+      ]
+    },
+    "rssi_1m": -60.0,
+    "raio_dentro_m": 1.0,
+    "expoente": 2.2
+  },
+  "banco": {
+    "dsn": "postgresql://presenca:presenca@127.0.0.1:55432/presenca"
+  },
+  "api": {
+    "ligada": true,
+    "host": "127.0.0.1",
+    "porta": 8090
+  },
+  "recuperar_horas": 3,
+  "silencio_s": 6,
+  "bateria_baixa": 0.05,
+  "relatorio_a_cada_s": 5,
+  "mostrar_sensores": true,
+  "painel_a_cada": 12
+}

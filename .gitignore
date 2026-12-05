@@ -1,35 +1,22 @@
-# ---- Segredos: nunca vão para o repositório ---------------------------------
-# senhas do broker, segredo da âncora, chave privada do servidor
-segredos.json
-**/segredos.ts
-*.pem
-config.json
+# Documentos de trabalho — permanecem apenas no dispositivo local
+CLAUDE.md
+docs/projeto-tecnico.md
 
-# ---- Gerado ao rodar ---------------------------------------------------------
-*.log
-recebidos.log
-saida-consumidor.txt
-*.apk
-marco-03/documentacao/Marco3-Seguranca.html
-
-# ---- Python ------------------------------------------------------------------
+# Artefatos gerados e mídia pesada (o GitHub recusa arquivos > 100 MB)
 __pycache__/
 *.pyc
-.pytest_cache/
-.venv/
+*.apk
+*.mp4
 
-# ---- Node / Expo / Android ---------------------------------------------------
-node_modules/
-.expo/
-android/
-ios/
-dist/
-web-build/
-expo-env.d.ts
+# Material de apresentação e de vídeo (slides, roteiros, gravações): fica só no computador local
+marco-02/apresentacao/
+marco-03/apresentacao/
+marco-03/GUIA.md
+marco-03/documentacao/Presença*.pdf
+marco-04/apresentacao/
+marco-04/GUIA.md
 
-# ---- Editores e ferramentas locais -------------------------------------------
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
-desktop.ini
+# Configuração de ferramentas de IA do editor
+.claude/
+AGENTS.md
+.impeccable/

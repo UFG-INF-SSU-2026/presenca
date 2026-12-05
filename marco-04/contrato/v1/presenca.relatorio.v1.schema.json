@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AlanyLourenco/presenca/contrato/v1/presenca.relatorio.v1.schema.json",
+  "title": "presenca.relatorio.v1",
+  "description": "Relatório de presença da turma (Marco 4), publicado RETIDO e ASSINADO pelo servidor em .../relatorio/<turma>. O app do professor mostra e exporta em CSV.",
+  "type": "object",
+  "required": [
+    "eventType",
+    "turma",
+    "geradoEmMs",
+    "aulas"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "eventType": {
+      "const": "presenca.relatorio.v1"
+    },
+    "turma": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]{6}$"
+    },
+    "geradoEmMs": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "aulas": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "required": [
+          "aulaId",
+          "inicioMs",
+          "alunos"
+        ],
+        "properties": {
+          "aulaId": {
+            "type": "string"
+          },
+          "inicioMs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "emAndamento": {
+            "type": "boolean"
+          },
+          "alunos": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "aluno",
+                "estado",
+                "percentual"
+              ],
+              "properties": {
+                "aluno": {
+                  "type": "string",
+                  "pattern": "^tok-[0-9a-f]{8}$"
+                },
+                "nome": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "matricula": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "estado": {
+                  "type": "string"
+                },
+                "percentual": {
+                  "type": "number"
+                },
+                "aprovado": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "dentroS": {
+                  "type": "number"
+                },
+                "perdoadoS": {
+                  "type": "number"
+                },
+                "mensagens": {
+                  "type": "integer"
+                },
+                "celularParado": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "bateria": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "ultimoContatoMs": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "rotacao": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "Giroscópio: rotação média na aula (rad/s)."
+                },
+                "pressaoHpa": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "Barômetro: pressão média na aula (hPa)."
+                },
+                "andarDiferente": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "description": "Pressão longe da mediana da turma nesta aula (> 0,35 hPa ≈ um andar): indício de que o celular não estava no mesmo andar da sala. null sem barômetro ou com menos de 2 celulares com barômetro."
+                },
+                "luzLux": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "Luz ambiente média na aula (lux)."
+                },
+                "noEscuro": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "description": "Luz média abaixo de 5 lx: celular guardado (bolso, mochila)."
+                },
+                "passos": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "description": "passos dados durante a aula"
+                },
+                "cadenciaMax": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "description": "maior cadência (passos por minuto) numa janela de 5 s"
+                },
+                "andou": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "description": "andou durante a aula (20 passos ou mais)"
+                },
+                "campoUt": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "campo magnético médio (µT)"
+                },
+                "campoDiferente": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "description": "campo magnético longe da mediana da turma na aula (mais de 10 µT): outro lugar"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

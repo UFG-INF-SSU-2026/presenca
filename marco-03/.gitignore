@@ -4,3 +4,6 @@ servidor/chave-servidor.pem
 app/src/lib/segredos.ts
 servidor/recebidos.log
 *.apk
+
+# Gravações brutas do vídeo do Marco 3 (pesadas; não vão para o git)
+apresentacao/video-gravacoes/
